@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140E0F">
+<title>Українські землі у складі Речі Посполитої · Тренажер Znohub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  color-scheme: dark;
+  --bg:#140E0F; --card:#1C1415; --pill:#2A1E20; --line:#3A2B2D;
+  --ink:#F7F1F1; --muted:#A99C9D;
+  --red:#D93B2F; --red2:#E5604F; --coral:#F07B6A;
+  --ok:#1FC85F; --ok-dark:#123A23; --bad:#FF6B5E; --bad-dark:#3F1B19;
+  --sans:"Montserrat","Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 80'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='16' stroke-linejoin='round'%3E%3Cpath d='M10 8l32 32-32 32M58 8l32 32-32 32M106 8l32 32-32 32'/%3E%3C/g%3E%3C/svg%3E");
+  --chevL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 80'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='16' stroke-linejoin='round'%3E%3Cpath d='M42 8L10 40l32 32M90 8L58 40l32 32M138 8l-32 32 32 32'/%3E%3C/g%3E%3C/svg%3E");
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 56px}
+.screen{display:none}
+.screen.active{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.serif{font-family:var(--serif);font-weight:400}
+
+/* header */
+.top{padding:6px 0 10px}
+.hpill{display:flex;align-items:center;gap:14px;background:var(--pill);border-radius:999px;padding:11px 20px}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:10px;height:10px;border-radius:50%;background:#E0574B}
+.dots i:nth-child(2){background:#E9B949}.dots i:nth-child(3){background:#4CC25E}
+.logo{height:22px;width:auto;display:block;flex:none}
+.insta{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px;min-width:0}
+.insta svg{flex:none}
+.insta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exit{margin-left:auto;border:none;background:none;color:var(--coral);font-weight:700;font-size:15px;padding:0 2px;display:none;white-space:nowrap}
+.playing .exit{display:block}
+.hud{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hud div{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.hud .lbl{color:var(--muted);font-weight:600}
+.hud .bump{animation:bump .45s ease-out}
+@keyframes bump{40%{transform:scale(1.18)}}
+.combo-hot{border-color:var(--red2)!important;background:rgba(229,96,79,.14)}
+
+/* titles */
+h1{font-weight:900;font-size:clamp(30px,8vw,46px);line-height:1.08;margin:18px 0 0;letter-spacing:-.02em}
+.rule{height:4px;background:var(--red);border-radius:2px;margin:16px 0 18px}
+.kicker{color:var(--red2);font-weight:800;font-size:18px;margin:0 0 8px}
+.lead{color:var(--muted);font-size:17px;font-weight:500;margin:0;max-width:60ch}
+
+/* red card + banners */
+.redcard{position:relative;overflow:hidden;margin-top:24px;border-radius:26px;padding:24px 22px 22px;background:linear-gradient(120deg,var(--red),var(--red2));color:#fff}
+.redcard::after{content:"";position:absolute;right:-6px;top:22px;width:140px;height:76px;background:var(--chev) no-repeat center/contain;pointer-events:none}
+.redcard > *{position:relative;z-index:1}
+.redcard h2{margin:0 0 14px;font-weight:900;font-size:22px;line-height:1.2;max-width:22ch}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.steps b{display:block;font-weight:800}
+.steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:900}
+.wbtn{border:none;background:#fff;color:var(--red);border-radius:18px;padding:16px 24px;font-weight:800;font-size:17px;transition:transform .15s}
+.wbtn:active{transform:scale(.97)}
+
+.banner{position:relative;overflow:hidden;width:100%;border:none;border-radius:20px;background:linear-gradient(120deg,var(--red),var(--red2));color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 60px;min-height:64px;text-align:center;font-weight:800;font-size:17px;transition:transform .15s,filter .15s}
+.banner::before,.banner::after{content:"";position:absolute;top:50%;width:76px;height:42px;transform:translateY(-50%);background:no-repeat center/contain;pointer-events:none}
+.banner::before{left:6px;background-image:var(--chevL)}
+.banner::after{right:6px;background-image:var(--chev)}
+.banner:active{transform:scale(.98)}
+.banner:disabled{filter:grayscale(.85);opacity:.45;cursor:not-allowed}
+.ghost{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:16px;font-weight:800;font-size:16px;transition:border-color .15s,transform .15s}
+.ghost:active{transform:scale(.98)}
+
+.sect{font-weight:800;font-size:18px;margin:28px 0 12px}
+.gaps{display:flex;flex-wrap:wrap;gap:8px}
+.gap{background:var(--pill);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+
+.dark{border:1.5px solid var(--line);border-radius:24px;background:var(--card);padding:20px}
+
+/* stage header */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:14px}
+.shead h1{font-size:clamp(22px,6vw,32px);margin:0}
+.count{color:var(--muted);font-weight:700;font-size:14px;white-space:nowrap;padding-bottom:4px}
+.track{height:6px;background:var(--line);border-radius:3px;margin:14px 0 18px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--coral));border-radius:3px;transition:width .4s}
+
+/* trap cards */
+.tcard{border:1.5px solid var(--line);border-radius:26px;background:var(--card);padding:22px 20px;overflow:hidden;position:relative}
+.tcard .emo{font-size:44px;line-height:1}
+.tcard h2{margin:10px 0 4px;font-weight:900;font-size:clamp(21px,5.4vw,26px);line-height:1.2}
+.tcard .why{color:var(--coral);font-family:var(--serif);font-size:19px;line-height:1.35;margin:0 0 16px}
+.tcard p{margin:0 0 12px}
+.tcard mark{background:rgba(229,96,79,.22);color:#fff;border-radius:6px;padding:0 5px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.vs div{background:var(--pill);border-radius:16px;padding:14px;font-size:14.5px}
+.vs b{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.vs .no{opacity:.92}
+.timeline{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.timeline span{background:var(--pill);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.timeline span b{color:var(--coral);margin-right:4px}
+.timeline span.hi{background:var(--red);color:#fff}
+.timeline span.hi b{color:#fff}
+.assoc{margin-top:16px;border-radius:18px;padding:14px 16px;background:linear-gradient(120deg,var(--red),var(--red2));color:#fff;font-weight:600}
+.cardnav{display:flex;gap:10px;margin-top:14px}
+.cardnav .ghost{width:auto;flex:none;padding:16px 20px}
+.cardnav .banner{flex:1}
+.pips{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.pips i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .2s}
+.pips i.on{width:22px;border-radius:4px;background:var(--red2)}
+
+/* quiz */
+.qcard{border:1.5px solid var(--line);border-radius:26px;background:var(--card);padding:20px 16px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:#EEE7E7;color:#3A2B2D;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px}
+.chip.t{background:var(--pill);color:var(--ink)}
+.q{font-weight:800;font-size:clamp(18px,4.6vw,21px);line-height:1.35;margin:0 2px 14px}
+.quote{font-family:var(--serif);font-style:italic;font-size:17.5px;line-height:1.45;border-left:4px solid var(--red2);background:var(--pill);border-radius:0 16px 16px 0;padding:14px 16px;margin:0 0 16px}
+.scheme{display:flex;align-items:stretch;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.scheme .box{flex:1 1 120px;background:var(--pill);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px}
+.scheme .box.ask{border:2px dashed var(--red2);color:var(--coral);font-size:26px;font-weight:900;flex:0 0 64px}
+.scheme .ar{display:flex;align-items:center;color:var(--red2);font-weight:900;font-size:20px}
+.pin{display:flex;align-items:center;gap:10px;background:var(--pill);border-radius:16px;padding:12px 14px;margin:0 0 16px;font-weight:700}
+.pin svg{flex:none}
+.hint{color:var(--muted);font-weight:600;font-size:14px;margin:-6px 2px 12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:stretch;text-align:left;width:100%;background:var(--pill);border:1.5px solid var(--line);border-radius:18px;padding:0;font-weight:600;font-size:15.5px;line-height:1.35;transition:border-color .15s,background .15s,opacity .2s,transform .12s;overflow:hidden}
+.opt .k{flex:none;width:52px;display:grid;place-items:center;font-weight:900;font-size:19px;color:var(--muted);border-right:1.5px solid var(--line)}
+.opt .tx{padding:14px 14px;flex:1}
+.opt:active:not(:disabled){transform:scale(.985)}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--red2)}}
+.opt.sel{border-color:var(--coral);background:rgba(240,123,106,.14)}
+.opt.sel .k{color:var(--coral)}
+.opt:disabled{cursor:default}
+.opt.good{background:var(--ok-dark);border-color:var(--ok)}
+.opt.good .k{color:var(--ok)}
+.opt.wrong{background:var(--bad-dark);border-color:var(--bad)}
+.opt.wrong .k{color:var(--bad)}
+.opt.dim{opacity:.45}
+.opt .ord{flex:none;width:52px;display:grid;place-items:center;font-weight:900;font-size:19px;color:var(--coral);border-right:1.5px solid var(--line)}
+.opt .yr{flex:none;align-self:center;padding:0 14px;font-weight:800;color:var(--ok);display:none}
+.reveal .opt .yr{display:block}
+
+/* match */
+.mlist{display:grid;gap:8px;margin-bottom:12px}
+.mitem{display:flex;gap:10px;background:var(--pill);border-radius:14px;padding:11px 13px;font-size:15px;font-weight:600;line-height:1.35}
+.mitem b{flex:none;width:24px;font-weight:900;color:var(--coral)}
+.mlist.right .mitem b{color:var(--ink)}
+.grid-l{font-weight:800;font-size:14px;color:var(--muted);margin:6px 2px 8px}
+.grid{display:grid;grid-template-columns:34px repeat(5,1fr);gap:6px;align-items:center}
+.grid .h{text-align:center;font-weight:800;color:var(--muted);font-size:14px}
+.grid .rn{font-weight:900;color:var(--coral);text-align:center}
+.cell{height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--pill);font-weight:900;font-size:16px;color:transparent;transition:all .12s}
+.cell.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.cell.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.cell.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.cell.miss{border:2px dashed var(--ok)}
+.cell:disabled{cursor:default}
+
+.check{margin-top:14px}
+.fb{display:none;margin-top:14px;border-radius:22px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.fb.show{display:block;animation:in .3s ease-out}
+.fb.ok{background:linear-gradient(120deg,#169C4A,#1FC85F);color:#fff}
+.fb.no{background:linear-gradient(120deg,var(--red),var(--red2));color:#fff}
+.fb::after{content:"";position:absolute;right:-8px;top:12px;width:110px;height:60px;background:var(--chev) no-repeat center/contain;pointer-events:none}
+.fb h3{margin:0 0 8px;font-weight:900;font-size:19px;position:relative;max-width:85%}
+.fb p{margin:0 0 8px;font-weight:500;font-size:15px;position:relative}
+.fb .ans{font-weight:800}
+.fb .tip{margin:10px 0 0;padding-top:10px;border-top:1.5px dashed rgba(255,255,255,.45)}
+.next{margin-top:12px;display:none}
+.next.show{display:flex}
+
+/* toast */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-140%);background:var(--red);color:#fff;font-weight:900;font-size:17px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:20;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+
+/* between & final */
+.big{font-weight:900;font-size:clamp(60px,17vw,96px);line-height:1;letter-spacing:-.03em}
+.big small{font-size:.36em;opacity:.8;letter-spacing:0}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stats3 div{background:rgba(255,255,255,.18);border-radius:16px;padding:10px 8px;text-align:center;font-weight:600;font-size:13px;line-height:1.3}
+.stats3 b{display:block;font-size:22px;font-weight:900}
+.say{margin:18px 0 0;font-family:var(--serif);color:var(--coral);font-size:clamp(21px,5.4vw,26px);line-height:1.3}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check-list li{display:flex;gap:12px;align-items:flex-start;background:var(--pill);border-radius:16px;padding:13px 14px}
+.check-list .ic{flex:none;font-size:22px;line-height:1.2}
+.check-list b{display:block;font-weight:800}
+.check-list span{color:var(--muted);font-size:14px;font-weight:500}
+.check-list .pc{margin-left:auto;flex:none;font-weight:900;font-variant-numeric:tabular-nums}
+.check-list .pc.full{color:var(--ok)}
+.check-list .pc.part{color:var(--coral)}
+.acts{display:grid;gap:12px;margin-top:22px}
+
+@media (max-width:520px){
+  .insta span{max-width:40vw}
+  .banner{padding:18px 50px}
+  .banner::before,.banner::after{width:56px}
+  .vs{grid-template-columns:1fr}
+  .grid{grid-template-columns:28px repeat(5,1fr);gap:5px}
+  .cell{height:42px}
+}
+@media (max-width:380px){.insta span{display:none}.hud div{padding:6px 12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- additions ---- */
+.toast{opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.toast.show{opacity:1;visibility:visible}
+.hpill{gap:12px}
+.cheatbtn{margin-left:auto;border:none;background:var(--red);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;white-space:nowrap;flex:none;box-shadow:0 6px 16px rgba(217,59,47,.35);transition:transform .15s}
+.cheatbtn:active{transform:scale(.95)}
+.cheatbtn .short{display:none}
+@media (max-width:560px){.cheatbtn .full{display:none}.cheatbtn .short{display:inline}.hpill .dots{display:none}.hpill{padding:10px 16px}}
+.exit{margin-left:0}
+.gbar{margin-top:12px;display:flex;align-items:center;gap:10px}
+.gbar .track{flex:1;margin:0;height:8px}
+.gbar span{font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud{margin-top:10px}
+/* soft shadows + press animation */
+.banner,.wbtn{box-shadow:0 10px 24px rgba(217,59,47,.28)}
+.ghost,.opt,.reg{box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.banner:active,.wbtn:active,.ghost:active{transform:scale(.97)}
+
+.regcard{border:1.5px solid var(--line);border-radius:26px;background:var(--card);padding:26px 20px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.regcard .emo{font-size:40px;line-height:1}
+.regcard h2{margin:0;font-weight:900;font-size:clamp(20px,5.4vw,26px);line-height:1.25}
+.regcard p{margin:0;color:var(--muted);font-weight:600;font-size:15px}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.reg{border:2px solid var(--line);background:var(--pill);border-radius:20px;padding:18px 10px;font-weight:800;font-size:16px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;transition:transform .15s,border-color .15s,background .15s}
+.reg .ri{font-size:32px;line-height:1}
+@media (hover:hover){.reg:hover:not(:disabled){border-color:var(--red2)}}
+.reg:active:not(:disabled){transform:scale(.96)}
+.reg:disabled{cursor:default}
+.reg.good{background:var(--ok-dark);border-color:var(--ok)}
+.reg.wrong{background:var(--bad-dark);border-color:var(--bad)}
+.reg.dim{opacity:.4}
+.fb mark{background:rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:0 5px;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fb .anchor{margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(255,255,255,.45);font-weight:700}
+.remember{margin-top:12px;background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px;position:relative}
+.remember h4{margin:0 0 6px;font-weight:900;font-size:16px}
+.remember .tags{display:flex;flex-wrap:wrap;gap:6px}
+.remember .tags span{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;font-weight:700;font-size:13.5px}
+.remember .tags span.d{background:#fff;color:var(--red)}
+.fb.ok .remember .tags span.d{color:#169C4A}
+.lvls{display:grid;gap:10px;margin-top:14px}
+.lvl{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
+.lvl .n{flex:none;width:44px;height:44px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.lvl b{display:block;font-weight:800}
+.lvl span{color:var(--muted);font-size:14px;font-weight:500}
+
+/* order with up/down */
+.olist{display:grid;gap:10px}
+.orow{display:flex;align-items:center;gap:10px;background:var(--pill);border:1.5px solid var(--line);border-radius:18px;padding:10px 10px 10px 0;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s,border-color .2s,background .2s}
+.orow .pos{flex:none;width:46px;text-align:center;font-weight:900;font-size:19px;color:var(--coral)}
+.orow .tx{flex:1;font-weight:600;font-size:15.5px;line-height:1.35}
+.orow .yr{display:none;flex:none;font-weight:900;color:var(--ok);padding:0 6px}
+.orow .mv{display:flex;flex-direction:column;gap:6px;flex:none}
+.orow .mv button{width:44px;height:36px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px;font-weight:900;transition:transform .12s,background .12s}
+.orow .mv button:active:not(:disabled){transform:scale(.9);background:var(--red);border-color:var(--red)}
+.orow .mv button:disabled{opacity:.3;cursor:default}
+.olist.done .mv{display:none}
+.olist.done .yr{display:block}
+.orow.good{background:var(--ok-dark);border-color:var(--ok)}
+.orow.wrong{background:var(--bad-dark);border-color:var(--bad)}
+.orow.wrong .yr{color:var(--bad)}
+.orow.flash{animation:flash .3s ease-out}
+@keyframes flash{50%{transform:scale(1.02);border-color:var(--coral)}}
+
+/* rating */
+.rank{display:flex;align-items:center;gap:14px;margin-top:16px;background:rgba(255,255,255,.18);border-radius:18px;padding:12px 14px}
+.rank .ri{font-size:38px;line-height:1}
+.rank b{display:block;font-weight:900;font-size:19px}
+.rank span{font-weight:600;font-size:13.5px;opacity:.9}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.ladder div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.ladder div i{display:block;font-style:normal;font-size:24px}
+.ladder div.on{border-color:var(--red2);background:rgba(229,96,79,.14);color:var(--ink)}
+
+/* cheat modal */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,6,7,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--bg);border:1.5px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;width:100%;max-width:640px;max-height:90vh;overflow:auto;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet-h h2{margin:0;font-weight:900;font-size:21px}
+.close{border:none;background:var(--pill);width:42px;height:42px;border-radius:14px;font-size:18px;flex:none}
+.part{display:flex;gap:12px;align-items:stretch;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.part .y{flex:none;width:74px;border-radius:14px;background:linear-gradient(120deg,var(--red),var(--red2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;text-align:center;line-height:1.1}
+.part .y small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.part p{margin:0 0 4px;font-weight:600;font-size:15px;line-height:1.4}
+.part .to{font-weight:800}
+.part .to.a{color:#F2C14E}.part .to.r{color:#7CC4FF}
+.part .warn{color:var(--coral);font-weight:700;font-size:14px}
+.memo{background:var(--pill);border-radius:18px;padding:14px 16px;font-weight:500;font-size:14.5px}
+.memo b{color:var(--coral)}
+@media (max-width:520px){
+  .reg{padding:16px 6px;font-size:15px}
+  .ladder{grid-template-columns:repeat(2,1fr)}
+  .cheatbtn{padding:7px 11px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-h"><h2 id="sheet-title">3 поділи за 30 секунд 💡</h2><button class="close" id="m-close" aria-label="Закрити">✕</button></div>
+    <div class="part"><div class="y">1772<small>І поділ</small></div><div>
+      <p>Східна Галичина → <span class="to a">Австрія 👑</span></p>
+      <p class="warn">Росія українських земель НЕ бере!</p></div></div>
+    <div class="part"><div class="y">1793<small>ІІ поділ</small></div><div>
+      <p>Правобережжя (Київщина, Поділля, Брацлавщина) → <span class="to r">Росія 🦅</span></p></div></div>
+    <div class="part"><div class="y">1795<small>ІІІ поділ</small></div><div>
+      <p>Волинь → <span class="to r">Росія 🦅</span></p>
+      <p>Холмщина й Підляшшя → <span class="to a">Австрія 👑</span></p>
+      <p class="warn">Річ Посполита зникає з карти</p></div></div>
+    <div class="memo">🧠 <b>Запам’ятай ритм:</b> «Перший — австрійський, другий — російський, третій — на двох». А ще перед поділами — <b>Коліївщина 1768 р.</b>, яка ослабила Річ Посполиту.</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <div class="hpill">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <img class="logo" src="data:image/png;base64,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" alt="znohub.">
+      <button class="cheatbtn" data-cheat aria-label="Шпаргалка по поділах"><span class="full">Шпаргалка по поділах 💡</span><span class="short">Шпаргалка 💡</span></button>
+      <button class="exit" id="exit" aria-label="Вийти на головну">✕</button>
+    </div>
+    <div class="gbar"><div class="track"><div class="fill" id="g-fill"></div></div><span id="g-txt">0 / 18</span></div>
+    <div class="hud">
+      <div id="hud-combo"><span>🔥</span><span class="lbl">Серія</span><span id="combo">×0</span></div>
+      <div id="hud-score"><span>⭐</span><span class="lbl">Бали:</span><span id="score">0</span></div>
+    </div>
+  </header>
+
+  <!-- START -->
+  <section class="screen active" id="s-start">
+    <h1>Українські землі у складі Речі Посполитої</h1>
+    <div class="rule"></div>
+    <p class="kicker">Друга половина XVIII ст. · Тренажер Znohub</p>
+    <p class="lead">Гайдамаки, опришки, Коліївщина і три поділи. Розкладемо все так, щоб на НМТ не сплутати, хто що забрав і коли.</p>
+    <div class="redcard">
+      <h2>3 рівні, 18 завдань, тільки програма НМТ</h2>
+      <button class="wbtn" id="go">Почати гру 🚀</button>
+    </div>
+    <div class="lvls">
+      <div class="lvl"><span class="n">1</span><div><b>Поділи: кому відійшли землі?</b><span>8 карток · Австрія 👑 чи Росія 🦅</span></div></div>
+      <div class="lvl"><span class="n">2</span><div><b>Гайдамаки, опришки та Коліївщина</b><span>8 тестів «1 з 4»</span></div></div>
+      <div class="lvl"><span class="n">3</span><div><b>Хронологічне комбо</b><span>2 завдання по 4 події</span></div></div>
+    </div>
+    <div class="acts"><button class="ghost" data-cheat>Шпаргалка по поділах 💡</button></div>
+  </section>
+
+  <!-- LEVEL 1 -->
+  <section class="screen" id="s-l1">
+    <div class="shead"><h1>Рівень 1. Кому відійшли землі?</h1><span class="count" id="l1-count"></span></div>
+    <div class="track"><div class="fill" id="l1-fill"></div></div>
+    <div class="regcard" id="l1-card"></div>
+    <div class="regs">
+      <button class="reg" data-r="A"><span class="ri">👑</span>Австрійська імперія</button>
+      <button class="reg" data-r="R"><span class="ri">🦅</span>Російська імперія</button>
+    </div>
+    <div class="fb" id="l1-fb" aria-live="polite"></div>
+    <button class="banner next" id="l1-next"></button>
+  </section>
+
+  <!-- LEVEL 2 & 3 -->
+  <section class="screen" id="s-quiz">
+    <div class="shead"><h1 id="q-stage"></h1><span class="count" id="q-count"></span></div>
+    <div class="track"><div class="fill" id="q-fill"></div></div>
+    <div class="qcard">
+      <div class="chips" id="q-chips"></div>
+      <div class="q" id="q-text"></div>
+      <div id="q-extra"></div>
+      <div id="q-body"></div>
+      <button class="banner check" id="q-check">Перевірити</button>
+    </div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="banner next" id="q-next"></button>
+  </section>
+
+  <!-- BETWEEN -->
+  <section class="screen" id="s-mid">
+    <h1 id="m-title"></h1>
+    <div class="rule"></div>
+    <div class="redcard">
+      <h2 id="m-sub"></h2>
+      <p id="m-text" style="margin:0 0 18px;font-weight:500"></p>
+      <button class="wbtn" id="m-go"></button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="s-final">
+    <h1>Твій результат</h1>
+    <div class="rule"></div>
+    <div class="redcard">
+      <div class="big" id="f-score"></div>
+      <div class="rank"><span class="ri" id="f-ri"></span><div><b id="f-rank"></b><span id="f-rtxt"></span></div></div>
+      <div class="stats3">
+        <div><b id="f-l1"></b>поділи</div>
+        <div><b id="f-l2"></b>тести</div>
+        <div><b id="f-l3"></b>хронологія</div>
+      </div>
+    </div>
+    <div class="ladder" id="ladder"></div>
+    <p class="say" id="f-say"></p>
+    <div id="f-miss"></div>
+    <div class="acts">
+      <button class="banner" id="f-retry">Повторити помилки 🔄</button>
+      <button class="ghost" id="f-again">Пройти всю гру ще раз</button>
+      <button class="ghost" data-cheat>Шпаргалка по поділах 💡</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const L = ["А","Б","В","Г"];
+const RN = {A:"Австрійська імперія 👑", R:"Російська імперія 🦅"};
+
+/* ---------- LEVEL 1 ---------- */
+const CARDS = [
+ {id:"c1", r:"A", emo:"🏰", t:"Східна Галичина", s:"1772 р., Перший поділ",
+  e:"Унаслідок <mark>Першого поділу (1772)</mark> Східна Галичина відійшла до <mark>Австрії</mark>.", a:"⚓ Пастка: 1772 р. українські землі забрала ТІЛЬКИ Австрія."},
+ {id:"c2", r:"R", emo:"🌾", t:"Правобережна Україна: Київщина, Брацлавщина, Поділля", s:"1793 р., Другий поділ",
+  e:"За <mark>Другим поділом (1793)</mark> Правобережжя приєднала <mark>Російська імперія</mark>.", a:"⚓ Другий поділ — «російський»: Австрія в ньому участі не брала."},
+ {id:"c3", r:"R", emo:"🌲", t:"Волинь", s:"1795 р., Третій поділ",
+  e:"За <mark>Третім поділом (1795)</mark> Волинь відійшла до <mark>Росії</mark>.", a:"⚓ Третій поділ «на двох»: Волинь — Росії, Холмщина й Підляшшя — Австрії."},
+ {id:"c4", r:"A", emo:"⛪", t:"Холмщина та Підляшшя", s:"1795 р., Третій поділ",
+  e:"Холмщина й Підляшшя за <mark>Третім поділом (1795)</mark> дісталися <mark>Австрії</mark>.", a:"⚓ Пастка: 1795 р. не все пішло Росії! Холм і Підляшшя — австрійські."},
+ {id:"c5", r:"A", emo:"👑", t:"Утворення провінції «Королівство Галичини і Лодомерії»", s:"після Першого поділу",
+  e:"Так <mark>Австрія</mark> назвала приєднані 1772 р. землі. Лодомерія — латинізована назва Володимирщини.", a:"⚓ «Королівство» з короною 👑 = Австрія. У Росії були губернії."},
+ {id:"c6", r:"A", emo:"1️⃣", t:"Перший поділ Речі Посполитої (1772 р.)", s:"Яка імперія приєднала українські землі?",
+  e:"<mark>1772 р.</mark> українські землі (Східну Галичину) отримала лише <mark>Австрія</mark>. Росія тоді взяла білоруські землі.", a:"⚓ Найчастіша пастка НМТ: «Росія у 1772 р. українських земель не отримувала»."},
+ {id:"c7", r:"R", emo:"2️⃣", t:"Другий поділ Речі Посполитої (1793 р.)", s:"Хто приєднав українські землі?",
+  e:"<mark>1793 р.</mark> Росія забрала Правобережжя: Київщину, Брацлавщину й Поділля.", a:"⚓ Друге число — 2 голови орла 🦅: другий поділ російський."},
+ {id:"c8", r:"R", emo:"3️⃣", t:"Остаточна ліквідація Речі Посполитої (1795 р.)", s:"Куди відійшла Волинь?",
+  e:"Після <mark>1795 р.</mark> Річ Посполита зникла з мапи, а Волинь увійшла до складу <mark>Російської імперії</mark>.", a:"⚓ 1795 р. — кінець Речі Посполитої, Волинь — Росії."}
+];
+
+/* ---------- LEVEL 2 ---------- */
+const QUIZ = [
+ {id:"q1", m:"Гайдамаки — Правобережжя, проти польської шляхти", q:"Учасників народно-визвольного руху на Правобережній Україні у XVIII ст., які боролися проти національно-релігійного та соціального гніту польської шляхти, називали:",
+  options:["гайдамаками","опришками","конфедератами","реєстровцями"], answer:0,
+  why:"Гайдамаки діяли на <mark>Правобережжі</mark> проти <mark>польської шляхти</mark>. Найвищий етап їхнього руху — Коліївщина 1768 р.",
+  tags:["гайдамаки","Правобережжя","польська шляхта","XVIII ст."]},
+ {id:"q2", m:"Опришки — Прикарпаття, Закарпаття, Буковина", q:"Де розгорнувся рух опришків у 1730–1740-х рр.?",
+  options:["на Прикарпатті, Закарпатті та Буковині","на Правобережжі та Поділлі","на Лівобережжі та Слобожанщині","на Запорожжі та Півдні"], answer:0,
+  why:"Опришки — повстанці <mark>Карпатського регіону</mark>: Прикарпаття, Закарпаття, Буковина.",
+  tags:["опришки","Прикарпаття","Закарпаття","Буковина","1730–1740-ві"]},
+ {id:"q3", m:"Олекса Довбуш — ватажок опришків", q:"Про кого йдеться?", quote:"Найвідоміший ватажок опришків, який у 1730–1740-х рр. діяв у Карпатах; у народних переказах він відбирав багатство в панів і роздавав бідним.",
+  options:["Олексу Довбуша","Максима Залізняка","Івана Гонту","Семена Палія"], answer:0,
+  why:"<mark>Олекса Довбуш</mark> — найвідоміший ватажок <mark>опришків</mark>. Залізняк і Гонта — Коліївщина.",
+  tags:["Олекса Довбуш","опришки","Карпати"]},
+ {id:"q4", m:"Привід до Коліївщини — Барська конфедерація", q:"Що стало приводом до Коліївщини 1768 р.?",
+  options:["утворення польською шляхтою Барської конфедерації","Перший поділ Речі Посполитої","ліквідація Запорозької Січі","приєднання Буковини до Австрії"], answer:0,
+  why:"<mark>Барська конфедерація</mark> — союз шляхти проти реформ короля <mark>Станіслава Августа Понятовського</mark> та проти зрівняння в правах <mark>православних і протестантів</mark> із католиками. Конфедерати чинили розправи над православними, і це підняло повстання.",
+  tags:["Барська конфедерація","привід","1768"]},
+ {id:"q5", m:"Іван Гонта — сотник надвірних козаків Умані", q:"Хто з ватажків Коліївщини був сотником надвірних козаків в Умані й перейшов на бік повстанців?",
+  options:["Іван Гонта","Максим Залізняк","Олекса Довбуш","Іван Підкова"], answer:0,
+  why:"<mark>Іван Гонта</mark> — <mark>сотник надвірних козаків</mark> магната в <mark>Умані</mark>. Його перехід до повстанців допоміг здобути місто.",
+  tags:["Іван Гонта","надвірні козаки","Умань","1768"]},
+ {id:"q6", m:"Максим Залізняк — запорозький козак", q:"Запорозький козак, який очолив Коліївщину 1768 р., — це:",
+  options:["Максим Залізняк","Іван Гонта","Олекса Довбуш","Петро Калнишевський"], answer:0,
+  why:"<mark>Максим Залізняк</mark> — <mark>запорозький козак</mark>, організатор і ватажок Коліївщини.",
+  tags:["Максим Залізняк","запорожець","Коліївщина","1768"]},
+ {id:"q7", m:"Придушення Коліївщини: Росія + Річ Посполита", q:"Як було придушено Коліївщину?",
+  options:["об’єднаними силами Російської імперії та Речі Посполитої; ватажків підступно захопило російське командування","військами Австрійської імперії після Першого поділу","силами Запорозької Січі на вимогу гетьмана","повстанці перемогли, і Правобережжя здобуло автономію"], answer:0,
+  why:"Після здобуття <mark>Умані</mark> Росія злякалася поширення повстання на свої землі й разом із <mark>Річчю Посполитою</mark> придушила його. <mark>Залізняка й Гонту підступно схопили</mark> російські війська.",
+  tags:["Умань","Росія + Річ Посполита","підступне захоплення","1768"]},
+ {id:"q8", m:"Значення Коліївщини — найвищий етап гайдамаччини", q:"Яке історичне значення Коліївщини?",
+  options:["найвищий етап гайдамацького руху, що ослабив Річ Посполиту напередодні поділів","початок Національно-визвольної війни під проводом Б. Хмельницького","причина ліквідації Гетьманщини","перше повстання опришків у Карпатах"], answer:0,
+  why:"<mark>Коліївщина</mark> — <mark>найвищий етап гайдамацького руху</mark>. Вона ослабила Річ Посполиту, а вже 1772 р. відбувся Перший поділ.",
+  tags:["найвищий етап","ослаблення Речі Посполитої","1768 → 1772"]}
+];
+
+/* ---------- LEVEL 3 ---------- */
+const CHRONO = [
+ {id:"h1", q:"Розставте події в хронологічній послідовності (кнопками ▲ ▼).",
+  items:[["Коліївщина","1768"],["Перший поділ Речі Посполитої","1772"],["Другий поділ Речі Посполитої","1793"],["Третій поділ Речі Посполитої","1795"]],
+  why:"Коліївщина ослабила державу, і за чотири роки почалися поділи: 1772 → 1793 → 1795."},
+ {id:"h2", q:"Розставте події в хронологічній послідовності (кнопками ▲ ▼).",
+  items:[["Коліївщина","1768"],["Перший поділ Речі Посполитої","1772"],["Приєднання Буковини до Австрії","1774"],["Ліквідація Запорозької Січі","1775"]],
+  why:"1768 → 1772 → 1774 → 1775: між Першим поділом і знищенням Січі — лише три роки, а Буковину Австрія забрала якраз посередині."}
+];
+
+const PRAISE = ["Супер! Уже не плутаєш! 🔥","Точно в ціль! 🎯","Ти в ударі! 💪","Чисто, як на НМТ! ✅","Оце рівень! 👑"];
+const CHEER = ["Нічого, тепер запам’ятаєш 💛","Майже! Дивись підказку 👇","Пастка підступна, але ми її розкусили 🕵️","Помилка = +1 до досвіду 🧠"];
+const RANKS = [
+  {min:1,   ri:"👑", name:"Гетьман НМТ", txt:"Жодної помилки. Поділи й Коліївщина — твоя територія!"},
+  {min:.8,  ri:"⚔️", name:"Отаман", txt:"Майже ідеально: дотисни кілька пунктів."},
+  {min:.55, ri:"🐎", name:"Козак", txt:"Міцна база. Повтори помилки й стань отаманом."},
+  {min:0,   ri:"🌱", name:"Джура", txt:"Початок шляху. Шпаргалка + повтор помилок — і злетиш!"}
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let S = null;
+function newRun(only){
+  const has = id => !only || only.includes(id);
+  S = {
+    l1: shuffle(CARDS.filter(c => has(c.id))),
+    l2: shuffle(QUIZ.filter(q => has(q.id))).map(q => ({...q, opts: shuffle(q.options.map((t, i) => ({t, ok: i === q.answer})))})),
+    l3: shuffle(CHRONO.filter(h => has(h.id))).map(h => {
+      let ord; do { ord = shuffle(h.items.map((_, i) => i)); } while (ord.every((v, i) => v === i));
+      return {...h, ord};
+    }),
+    score:0, combo:0, best:0, done:0, ok:{l1:0,l2:0,l3:0}, n:{l1:0,l2:0,l3:0}, miss:[], retry: !!only, i:0, level:1
+  };
+  S.total = S.l1.length + S.l2.length + S.l3.length;
+  updateHUD();
+}
+function updateHUD(bump){
+  $("combo").textContent = "×" + (S ? S.combo : 0);
+  $("score").textContent = S ? S.score : 0;
+  $("hud-combo").classList.toggle("combo-hot", !!S && S.combo >= 3);
+  const tot = S ? S.total : 18, d = S ? S.done : 0;
+  $("g-fill").style.width = (d / tot * 100) + "%";
+  $("g-txt").textContent = `${d} / ${tot}`;
+  if (bump && !reduceMotion) { const el = $(bump); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+}
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1600);
+}
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  $("top").classList.toggle("playing", ["s-l1","s-quiz","s-mid"].includes(id));
+  window.scrollTo(0, 0);
+}
+function record(level, ok, miss){
+  S.n[level]++; S.done++;
+  if (ok) { S.ok[level]++; S.score++; S.combo++; S.best = Math.max(S.best, S.combo); }
+  else { S.combo = 0; S.miss.push(miss); }
+  updateHUD(ok ? "hud-combo" : null);
+  if (ok && S.combo >= 3 && S.combo % 3 === 0) toast(`🔥 Серія ×${S.combo}!`);
+}
+function feedback(el, ok, html){
+  el.className = "fb show " + (ok ? "ok" : "no");
+  el.innerHTML = `<h3>${ok ? pick(PRAISE) : pick(CHEER)}</h3>` + html;
+  setTimeout(() => el.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "nearest"}), 60);
+}
+
+/* ---------- cheat ---------- */
+let lastFocus = null;
+function openCheat(){ lastFocus = document.activeElement; $("modal").classList.add("show"); document.body.style.overflow = "hidden"; $("m-close").focus(); }
+function closeCheat(){ $("modal").classList.remove("show"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+document.querySelectorAll("[data-cheat]").forEach(b => b.onclick = openCheat);
+$("m-close").onclick = closeCheat;
+$("modal").onclick = e => { if (e.target === $("modal")) closeCheat(); };
+
+/* ---------- flow ---------- */
+const listOf = lvl => lvl === 1 ? S.l1 : lvl === 2 ? S.l2 : S.l3;
+function startLevel(level){
+  if (level > 3) return finish();
+  if (!listOf(level).length) return startLevel(level + 1);
+  S.level = level; S.i = 0;
+  if (level === 1) { renderCard(); show("s-l1"); } else { renderQ(); show("s-quiz"); }
+}
+function afterLevel(level){
+  for (let n = level + 1; n <= 3; n++) if (listOf(n).length) return between(level, n);
+  finish();
+}
+function between(done, nxt){
+  const k = "l" + done;
+  $("m-title").textContent = `Рівень ${done} пройдено! 💪`;
+  $("m-sub").textContent = `Результат: ${S.ok[k]} з ${S.n[k]}`;
+  $("m-text").textContent = nxt === 2
+    ? "Далі — гайдамаки, опришки й Коліївщина у форматі «1 з 4». Шукай слова-маркери!"
+    : "Фінал: хронологічне комбо. Розстав події кнопками ▲ ▼ і перевір себе.";
+  $("m-go").textContent = nxt === 2 ? "До тестів 🎯" : "До хронології ⏳";
+  $("m-go").onclick = () => startLevel(nxt);
+  show("s-mid");
+}
+
+/* ---------- level 1 ---------- */
+function renderCard(){
+  const c = S.l1[S.i]; S.answered = false;
+  $("l1-count").textContent = `${S.i + 1} з ${S.l1.length}`;
+  $("l1-fill").style.width = (S.i / S.l1.length * 100) + "%";
+  $("l1-card").innerHTML = `<div class="emo">${c.emo}</div><h2>${c.t}</h2><p>${c.s}</p>`;
+  document.querySelectorAll(".reg").forEach(b => { b.disabled = false; b.className = "reg"; });
+  $("l1-fb").className = "fb"; $("l1-next").classList.remove("show");
+}
+document.querySelectorAll(".reg").forEach(b => b.onclick = () => {
+  if (!S || S.answered) return; S.answered = true;
+  const c = S.l1[S.i], ok = b.dataset.r === c.r;
+  document.querySelectorAll(".reg").forEach(x => {
+    x.disabled = true;
+    if (x.dataset.r === c.r) x.classList.add("good"); else x.classList.add(ok ? "dim" : "wrong");
+  });
+  record("l1", ok, {id:c.id, lvl:"Поділи", t:`${c.t} → ${RN[c.r]}`});
+  feedback($("l1-fb"), ok, `${ok ? "" : `<p class="ans">Правильно: ${RN[c.r]}</p>`}<p>${c.e}</p><p class="anchor">${c.a}</p>`);
+  $("l1-fill").style.width = ((S.i + 1) / S.l1.length * 100) + "%";
+  $("l1-next").textContent = S.i < S.l1.length - 1 ? "Наступна картка" : "Завершити рівень ✅";
+  $("l1-next").classList.add("show");
+});
+$("l1-next").onclick = () => {
+  if (!S.answered) return;
+  if (S.i < S.l1.length - 1) { S.i++; renderCard(); window.scrollTo(0,0); } else afterLevel(1);
+};
+
+/* ---------- level 2 & 3 ---------- */
+function renderQ(){
+  const lvl = S.level, list = listOf(lvl), t = list[S.i];
+  S.cur = t; S.answered = false;
+  $("q-stage").textContent = lvl === 2 ? "Рівень 2. Гайдамаки, опришки, Коліївщина" : "Рівень 3. Хронологічне комбо ⏳";
+  $("q-count").textContent = `${S.i + 1} з ${list.length}`;
+  $("q-fill").style.width = (S.i / list.length * 100) + "%";
+  $("q-chips").innerHTML = `<span class="chip">${lvl === 2 ? "Тест «1 з 4»" : "Хронологія"}</span>`;
+  $("q-text").textContent = t.q;
+  $("q-extra").innerHTML = t.quote ? `<div class="quote">«${t.quote}»</div>` : "";
+  const body = $("q-body"), chk = $("q-check");
+  if (lvl === 2) {
+    chk.style.display = "none";
+    body.innerHTML = `<div class="opts">${t.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${L[i]}</span><span class="tx">${o.t}</span></button>`).join("")}</div>`;
+    body.querySelectorAll(".opt").forEach(b => b.onclick = () => gradeQuiz(+b.dataset.i));
+  } else {
+    chk.style.display = "flex"; chk.textContent = "Перевірити";
+    renderOrder();
+  }
+  $("fb").className = "fb"; $("q-next").classList.remove("show");
+}
+function renderOrder(flashIdx){
+  const t = S.cur, n = t.ord.length;
+  $("q-body").innerHTML = `<p class="hint">Найраніша подія — вгорі. Переставляй кнопками ▲ ▼.</p>
+    <div class="olist">${t.ord.map((it, p) => `<div class="orow${p === flashIdx ? " flash" : ""}" data-p="${p}">
+      <span class="pos">${p + 1}</span><span class="tx">${t.items[it][0]}</span><span class="yr">${t.items[it][1]}</span>
+      <span class="mv"><button data-mv="-1" data-p="${p}" ${p === 0 ? "disabled" : ""} aria-label="Вгору">▲</button><button data-mv="1" data-p="${p}" ${p === n - 1 ? "disabled" : ""} aria-label="Вниз">▼</button></span></div>`).join("")}</div>`;
+  $("q-body").querySelectorAll("[data-mv]").forEach(b => b.onclick = () => {
+    if (S.answered) return;
+    const p = +b.dataset.p, q = p + (+b.dataset.mv);
+    [t.ord[p], t.ord[q]] = [t.ord[q], t.ord[p]];
+    renderOrder(reduceMotion ? -1 : q);
+    const btn = $("q-body").querySelector(`[data-p="${q}"][data-mv="${b.dataset.mv}"]`) || $("q-body").querySelector(`.orow[data-p="${q}"] button:not([disabled])`);
+    if (btn) btn.focus();
+  });
+}
+function remember(t){
+  return `<div class="remember"><h4>Запам’ятай для НМТ ⚡</h4><div class="tags">${t.tags.map(x => `<span class="${/\d{4}/.test(x) ? "d" : ""}">${x}</span>`).join("")}</div></div>`;
+}
+function gradeQuiz(sel){
+  if (S.answered) return; S.answered = true;
+  const t = S.cur, ok = t.opts[sel].ok;
+  $("q-body").querySelectorAll(".opt").forEach(b => {
+    const i = +b.dataset.i; b.disabled = true;
+    b.classList.add(t.opts[i].ok ? "good" : i === sel ? "wrong" : "dim");
+  });
+  record("l2", ok, {id:t.id, lvl:"Тести", t: t.m});
+  const ci = t.opts.findIndex(o => o.ok);
+  feedback($("fb"), ok, `${ok ? "" : `<p class="ans">Правильно: ${L[ci]} — ${t.opts[ci].t}</p>`}<p>${t.why}</p>${remember(t)}`);
+  nextBtn();
+}
+$("q-check").onclick = () => {
+  if (S.answered || S.level !== 3) return; S.answered = true;
+  const t = S.cur, ok = t.ord.every((v, i) => v === i);
+  $("q-check").style.display = "none";
+  const list = $("q-body").querySelector(".olist"); list.classList.add("done");
+  list.querySelectorAll(".orow").forEach(r => r.classList.add(t.ord[+r.dataset.p] === +r.dataset.p ? "good" : "wrong"));
+  record("l3", ok, {id:t.id, lvl:"Хронологія", t: t.items.map(x => x[1]).join(" → ")});
+  const right = t.items.map(x => `${x[0]} (${x[1]})`).join(" → ");
+  feedback($("fb"), ok, `${ok ? "" : `<p class="ans">Правильний порядок: ${right}</p>`}<p>${t.why}</p>`);
+  nextBtn();
+};
+function nextBtn(){
+  const list = listOf(S.level), last = S.i === list.length - 1;
+  $("q-fill").style.width = ((S.i + 1) / list.length * 100) + "%";
+  $("q-next").textContent = last ? (S.level === 2 && S.l3.length ? "Завершити рівень ✅" : "Показати результат 🏆") : "Далі";
+  $("q-next").classList.add("show");
+}
+$("q-next").onclick = () => {
+  if (!S.answered) return;
+  const list = listOf(S.level);
+  if (S.i < list.length - 1) { S.i++; renderQ(); window.scrollTo(0,0); } else afterLevel(S.level);
+};
+
+document.addEventListener("keydown", e => {
+  if ($("modal").classList.contains("show")) { if (e.key === "Escape") closeCheat(); return; }
+  if (!S) return;
+  if ($("s-l1").classList.contains("active")) {
+    if (!S.answered && (e.key === "1" || e.key === "ArrowLeft")) document.querySelector('.reg[data-r="A"]').click();
+    else if (!S.answered && (e.key === "2" || e.key === "ArrowRight")) document.querySelector('.reg[data-r="R"]').click();
+    else if (S.answered && e.key === "Enter") { e.preventDefault(); $("l1-next").click(); }
+  } else if ($("s-quiz").classList.contains("active")) {
+    if (S.answered && e.key === "Enter") { e.preventDefault(); $("q-next").click(); }
+    else if (!S.answered && S.level === 2 && /^[1-4]$/.test(e.key)) gradeQuiz(+e.key - 1);
+  }
+});
+
+/* ---------- final ---------- */
+function finish(){
+  const tot = S.n.l1 + S.n.l2 + S.n.l3, pct = tot ? S.score / tot : 0;
+  const rk = RANKS.find(r => pct >= r.min);
+  $("f-score").innerHTML = `${S.score}<small> / ${tot}</small>`;
+  $("f-ri").textContent = rk.ri; $("f-rank").textContent = "Рейтинг: " + rk.name; $("f-rtxt").textContent = rk.txt;
+  $("ladder").innerHTML = RANKS.slice().reverse().map(r => `<div class="${r === rk ? "on" : ""}"><i>${r.ri}</i>${r.name}<br>${r.min ? "від " + Math.round(r.min * 100) + "%" : "старт"}</div>`).join("");
+  ["l1","l2","l3"].forEach(k => $("f-" + k).textContent = S.n[k] ? `${S.ok[k]}/${S.n[k]}` : "—");
+  $("f-say").textContent =
+    pct === 1 ? (S.retry ? "Усі помилки виправлено! Тепер поділи тобі не страшні 👑" : "Ідеально! 1768 → 1772 → 1793 → 1795 вже назавжди в голові 🔥") :
+    pct >= .8 ? "Майже ідеально! Ще одне коло по помилках — і ти Гетьман НМТ 🚀" :
+    pct >= .55 ? "Хороший прогрес! Глянь шпаргалку по поділах і повтори помилки 💪" :
+                 "Без паніки! Відкрий шпаргалку «3 поділи за 30 секунд» і пройди помилки ще раз 🧠";
+  $("f-miss").innerHTML = S.miss.length
+    ? `<p class="sect">Над чим попрацювати (${S.miss.length})</p><ul class="check-list">${S.miss.map(m => `<li><span class="ic">⚠️</span><div><b>${m.t}</b><span>${m.lvl}</span></div></li>`).join("")}</ul>`
+    : `<p class="sect">Помилок немає 🎉</p>`;
+  $("f-retry").disabled = !S.miss.length;
+  $("f-retry").textContent = S.miss.length ? `Повторити помилки 🔄 (${S.miss.length})` : "Помилок немає 🎉";
+  show("s-final");
+}
+$("go").onclick = () => { newRun(); startLevel(1); };
+$("f-again").onclick = () => { newRun(); startLevel(1); };
+$("f-retry").onclick = () => { if (!S || !S.miss.length) return; newRun(S.miss.map(m => m.id)); startLevel(1); };
+$("exit").onclick = () => { S = null; updateHUD(); show("s-start"); };
+updateHUD();
+</script>
+</body>
+</html>
